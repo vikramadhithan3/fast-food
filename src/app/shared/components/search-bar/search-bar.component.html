@@ -1,0 +1,7 @@
+<div class="search card">
+  <input class="input" type="search" placeholder="Search burgers, chicken, desserts..." (input)="searchChange.emit($any($event.target).value)">
+  <select class="input" [(ngModel)]="selected" (change)="categoryChange.emit(selected)">
+    <option value="All">All Categories</option>
+    <option *ngFor="let category of categories" [ngValue]="category">{{ category }}</option>
+  </select>
+</div>

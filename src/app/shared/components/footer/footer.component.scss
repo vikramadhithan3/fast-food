@@ -1,0 +1,8 @@
+.footer { background: #170d0b; color: #fff9f0; padding-bottom: 28px; }
+.grid { grid-template-columns: 2fr 1fr 1.2fr 1.2fr; }
+p, a { color: #d8c2b7; line-height: 1.7; }
+a { display: block; margin: 8px 0; }
+h2 { font-size: 2rem; margin-top: 0; color: var(--secondary); }
+.copy { text-align: center; margin-top: 34px; }
+@media (max-width: 820px) { .grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }

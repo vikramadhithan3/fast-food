@@ -1,0 +1,14 @@
+<header class="nav-wrap">
+  <nav class="container nav">
+    <a routerLink="/" class="logo" aria-label="Crunchy Bites home"><span>CB</span><strong>Crunchy<br>Bites</strong></a>
+    <button class="hamburger" (click)="open = !open" [attr.aria-expanded]="open" aria-label="Toggle menu">☰</button>
+    <div class="links" [class.open]="open">
+      <a *ngFor="let link of links" [routerLink]="link.path" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: link.path === '/' }" (click)="open=false">{{ link.label }}</a>
+    </div>
+    <div class="actions">
+      <button class="icon" (click)="theme.toggle()" aria-label="Toggle dark mode">{{ (dark$ | async) ? '☀️' : '🌙' }}</button>
+      <a routerLink="/cart" class="cart" aria-label="Shopping cart">🛒 <span>{{ count$ | async }}</span></a>
+      <a class="login" href="#">Login</a>
+    </div>
+  </nav>
+</header>

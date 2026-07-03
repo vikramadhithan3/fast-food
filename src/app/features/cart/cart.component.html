@@ -1,0 +1,7 @@
+<section class="section"><div class="container" *ngIf="vm$ | async as vm"><span class="eyebrow">Shopping Cart</span><h1 class="section-title">Your crispy order</h1>
+  <div class="cart-grid" *ngIf="vm.items.length; else empty">
+    <div class="items card"><div class="row" *ngFor="let item of vm.items"><img [src]="item.product.image" [alt]="item.product.name"><div><h3>{{ item.product.name }}</h3><p>₹{{ item.product.price }} each</p></div><div class="qty"><button (click)="cart.update(item.product.id, item.quantity-1)">−</button><strong>{{ item.quantity }}</strong><button (click)="cart.update(item.product.id, item.quantity+1)">+</button></div><strong>₹{{ item.product.price * item.quantity }}</strong><button class="remove" (click)="cart.remove(item.product.id)">✕</button></div></div>
+    <aside class="summary card"><h2>Order Summary</h2><p><span>Subtotal</span><strong>₹{{ vm.subtotal }}</strong></p><p><span>GST 5%</span><strong>₹{{ vm.totals.tax }}</strong></p><p><span>Delivery</span><strong>{{ vm.totals.delivery ? '₹'+vm.totals.delivery : 'FREE' }}</strong></p><hr><p class="grand"><span>Total</span><strong>₹{{ vm.totals.grand }}</strong></p><button class="btn btn-primary" (click)="checkout()">Checkout</button><button class="btn btn-ghost" (click)="cart.clear()">Clear Cart</button></aside>
+  </div>
+  <ng-template #empty><div class="empty card"><h2>Your cart is empty</h2><p>Add some hot favorites from the menu.</p><a routerLink="/menu" class="btn btn-primary">Explore Menu</a></div></ng-template>
+</div></section>

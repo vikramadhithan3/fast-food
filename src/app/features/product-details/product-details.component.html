@@ -1,0 +1,9 @@
+<section class="section" *ngIf="product as p"><div class="container detail">
+  <div class="gallery"><img class="main card" [src]="activeImage" [alt]="p.name"><div class="thumbs"><button *ngFor="let img of p.gallery" (click)="activeImage=img" [class.active]="activeImage===img"><img [src]="img" [alt]="p.name"></button></div></div>
+  <div class="info"><span class="badge">{{ p.category }} · ⭐ {{ p.rating }}</span><h1>{{ p.name }}</h1><p>{{ p.longDescription }}</p><div class="price">₹{{ p.price }}</div>
+    <h3>Ingredients</h3><div class="chips"><span *ngFor="let item of p.ingredients">{{ item }}</span></div>
+    <h3>Nutrition</h3><div class="nutrition card"><div><strong>{{ p.nutrition.calories }}</strong><span>Calories</span></div><div><strong>{{ p.nutrition.protein }}</strong><span>Protein</span></div><div><strong>{{ p.nutrition.carbs }}</strong><span>Carbs</span></div><div><strong>{{ p.nutrition.fat }}</strong><span>Fat</span></div></div>
+    <div class="buy"><button class="qty" (click)="quantity = quantity > 1 ? quantity - 1 : 1">−</button><strong>{{ quantity }}</strong><button class="qty" (click)="quantity = quantity + 1">+</button><button class="btn btn-primary" (click)="add()">Add to Cart</button></div>
+  </div>
+</div></section>
+<section class="section reviews" *ngIf="product as p"><div class="container"><h2>Customer reviews</h2><div class="grid"><article class="card" *ngFor="let r of p.reviews"><strong>{{ r.name }} · ⭐ {{ r.rating }}</strong><p>{{ r.comment }}</p><small>{{ r.date | date }}</small></article></div></div></section>

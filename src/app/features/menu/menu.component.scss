@@ -1,0 +1,6 @@
+.menu-hero { padding-bottom: 20px; }
+.list { padding-top: 20px; }
+.products { grid-template-columns: repeat(4, 1fr); }
+.empty { text-align: center; color: var(--muted); font-weight: 800; }
+@media (max-width: 1050px) { .products { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) { .products { grid-template-columns: 1fr; } }

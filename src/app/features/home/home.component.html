@@ -1,0 +1,14 @@
+<app-hero-section></app-hero-section>
+<section class="section offers-strip">
+  <div class="container strip card">
+    <div><span class="eyebrow">Limited Time</span><h2>Flat 30% off family buckets</h2><p>Use code <strong>BUCKET30</strong> and make your weekend extra crispy.</p></div>
+    <a routerLink="/offers" class="btn btn-secondary">Grab Deal</a>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <span class="eyebrow">Fan Favorites</span><h2 class="section-title">Featured menu items</h2><p class="section-copy">Premium fast-food classics with big flavour, bold sauces and fresh ingredients.</p>
+    <div class="grid products"><app-product-card *ngFor="let product of featured" [product]="product"></app-product-card></div>
+  </div>
+</section>
+<section class="section stats"><div class="container grid"><div><strong>50+</strong><span>Chef-crafted dishes</span></div><div><strong>25 min</strong><span>Avg. delivery time</span></div><div><strong>4.8★</strong><span>Customer rating</span></div><div><strong>15</strong><span>City outlets</span></div></div></section>
